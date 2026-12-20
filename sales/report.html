@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر هدايا بريطاني يجني 38% من إيرادات سنته في ثلاثة أشهر فقط | تحليل مبيعات</title>
+<meta name="description" content="تحليل عربي لبيانات مبيعات حقيقية لمتجر هدايا إلكتروني بريطاني، ديسمبر 2010 إلى نوفمبر 2011.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--red:#e3120b;--slate:#2e6f8e;--soft:#a9c4d1;--pale:#e3ecf0;--rule:#c9d5db;--hair:#e4eaed;--muted:#535d66}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.75;font-weight:400}
+.page{max-width:1140px;margin:0 auto;padding:0 40px 56px}
+.tab{display:block;width:64px;height:10px;background:var(--red)}
+.masthead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding:12px 0 8px;font-size:14px;color:var(--muted)}
+.masthead strong{color:var(--ink);font-weight:500}
+h1,h2{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-weight:700;color:var(--ink)}
+h1,h2{text-wrap:balance}
+h1{font-size:46px;line-height:1.35;margin:22px 0 10px;max-width:22em}
+.dek{font-size:19px;line-height:1.7;margin:0 0 26px;max-width:32em;color:#2a2e32;text-wrap:pretty}
+.hero{display:grid;grid-template-columns:280px minmax(0,1fr);gap:44px;align-items:start}
+.figures{background:var(--pale);padding:4px 22px}
+.fig{padding:14px 0;border-top:1px solid var(--rule)}
+.fig:first-child{border-top:0}
+.fig .num{display:block;font-family:"Amiri",serif;font-weight:700;font-size:38px;line-height:1.15;font-variant-numeric:lining-nums}
+.fig .lbl{display:block;font-size:15px;line-height:1.5;color:var(--muted)}
+.chart-title{font-size:15px;font-weight:500;margin:0 0 10px;color:var(--ink)}
+figure{margin:0}
+.hero-chart .annot,.hero-chart .cols,.hero-chart .xlabels,.hero-chart .years{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:8px}
+.annot span{grid-column:10 / span 3;border-top:2px solid var(--ink);padding-top:4px;font-size:13px;line-height:1.45;font-weight:500;margin-bottom:6px}
+.cols{height:250px;border-bottom:1px solid var(--ink)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.col .v{font-size:13px;text-align:center;line-height:1.6;font-variant-numeric:tabular-nums;color:#33393e}
+.col .bar{display:block;background:var(--soft)}
+.col.hl .bar{background:var(--slate)}
+.col.hl .v{color:var(--ink);font-weight:500}
+.xlabels span{font-size:13px;text-align:center;padding-top:6px;white-space:nowrap}
+.xlabels .short{display:none}
+.years span{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);margin-top:6px;padding-top:2px;text-align:center}
+.sec{border-top:1px solid var(--ink);margin-top:60px;padding-top:6px}
+.sec h2{font-size:34px;line-height:1.4;margin:10px 0 18px;max-width:22em}
+.sec-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:52px;align-items:start}
+.text p{margin:0 0 16px;max-width:31em}
+.text .aside{font-size:15px;color:var(--muted);border-top:1px solid var(--hair);padding-top:10px}
+.graphic{border-top:1px solid var(--rule);padding-top:12px}
+.hbars{display:block}
+.hrow{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair)}
+.hrow.slim{padding:3px 0;border-bottom:0;grid-template-columns:84px minmax(0,1fr)}
+.hlabel{font-size:15px;line-height:1.45}
+.hlabel.pair{font-size:14px}
+.hnote{display:block;font-size:13px;color:var(--muted)}
+.htrack{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px}
+.hbar{display:block;height:14px;background:var(--slate);width:calc((100% - 6.4em) * var(--f));flex:none}
+.hbar.soft{background:var(--soft)}
+.hval{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.en{font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif;unicode-bidi:isolate}
+.pair .en{display:block;text-align:right}
+.pair .en:last-child{display:inline}
+.plus{display:inline;font-size:12px;color:var(--muted);margin-inline-end:4px}
+.hbars .hrow:has(.pair){grid-template-columns:minmax(0,50%) minmax(0,1fr)}
+.graphic,.text{min-width:0}
+.cmp{padding:8px 0 10px;border-bottom:1px solid var(--hair)}
+.cmp-head{display:flex;justify-content:space-between;font-size:15px;font-weight:500}
+.chg{font-variant-numeric:tabular-nums}
+.seg{padding:10px 0 12px;border-bottom:1px solid var(--hair)}
+.seg-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.seg-name{font-weight:500;font-size:17px}
+.seg-n{font-size:14px;color:var(--muted)}
+.seg-def{font-size:14px;color:var(--muted);margin-bottom:4px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cohort{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:520px;width:100%}
+.cohort th,.cohort td{padding:6px 6px;text-align:center;border-bottom:1px solid #fff}
+.cohort thead th{font-weight:500;border-bottom:1px solid var(--ink)}
+.cohort tbody th{text-align:right;font-weight:400;white-space:nowrap}
+.cohort td.size{color:var(--muted)}
+.cohort td.base{color:var(--muted)}
+.cohort td.dark{color:#fff}
+.cohort td.na{background:#fff}
+.fig-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.recs{background:var(--pale);padding:8px 26px;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+.recs li{padding:14px 0;border-top:1px solid var(--rule);max-width:31em}
+.recs li:nth-child(-n+2){border-top:0}
+.recs strong{font-weight:500}
+footer{margin-top:60px;border-top:1px solid var(--ink);padding-top:14px;font-size:14px;color:var(--muted);line-height:1.7}
+footer p{margin:0 0 8px;max-width:38em}
+footer .cite{max-width:none}
+footer .cite{direction:ltr;text-align:left;unicode-bidi:isolate}
+footer a{color:var(--slate)}
+footer .by{color:var(--ink);font-weight:500;margin-top:12px}
+@media (max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:22px}
+  .figures{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;padding:4px 18px}
+  .fig:nth-child(2){border-top:0}
+  .sec-body{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (max-width:600px){
+  .page{padding:0 18px 40px}
+  h1{font-size:31px}
+  .dek{font-size:17px}
+  .sec h2{font-size:25px}
+  .fig .num{font-size:29px}
+  .hero-chart .annot,.hero-chart .cols,.hero-chart .xlabels,.hero-chart .years{column-gap:3px}
+  .cols{height:200px}
+  .col .v{font-size:10px}
+  .xlabels .long{display:none}
+  .xlabels .short{display:inline}
+  .xlabels span{font-size:12px}
+  .hrow{grid-template-columns:minmax(96px,40%) minmax(0,1fr);gap:10px}
+  .hrow.slim{grid-template-columns:70px minmax(0,1fr)}
+  .cohort{font-size:12px;min-width:350px}
+  .cohort th,.cohort td{padding:5px 2px}
+  .recs{padding:6px 16px;grid-template-columns:minmax(0,1fr)}
+  .recs li:nth-child(2){border-top:1px solid var(--rule)}
+}
+@page{size:A4;margin:14mm 13mm 14mm 13mm}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.5pt;line-height:1.6}
+  .page{max-width:none;padding:0}
+  h1{font-size:24pt;margin:8px 0 6px}
+  .masthead{padding:8px 0 4px;font-size:9pt}
+  .dek{font-size:11pt;margin-bottom:12px}
+  .chart-title{margin-bottom:4px}
+  .annot span{font-size:9pt}
+  .hero{grid-template-columns:minmax(0,1fr);gap:14px}
+  .figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:18px;padding:2px 16px}
+  .fig{border-top:0;padding:10px 0}
+  .fig .num{font-size:20pt}
+  .fig .lbl{font-size:9pt}
+  .cols{height:125px}
+  .col .v{font-size:8.5pt}
+  .sec{margin-top:18px;break-inside:avoid}
+  .sec h2{font-size:18pt;margin:6px 0 12px;break-after:avoid}
+  .hrow{padding:4px 0}
+  .hlabel,.hlabel.pair{font-size:9pt}
+  .hbars .hrow{grid-template-columns:minmax(0,54%) minmax(0,1fr)}
+  .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:14px;align-items:center;padding:6px 0}
+  .seg>div:nth-of-type(1){grid-column:1;grid-row:1}
+  .seg>div:nth-of-type(2){grid-column:1;grid-row:2;margin:0}
+  .seg>div:nth-of-type(3){grid-column:2;grid-row:1}
+  .seg>div:nth-of-type(4){grid-column:2;grid-row:2}
+  .hrow.slim{grid-template-columns:58px minmax(0,1fr);padding:1px 0}
+  .hnote{display:inline;margin-inline-start:8px;font-size:8pt}
+  .recs{padding:2px 18px;font-size:9.5pt}
+  .recs li{padding:6px 0}
+  .hrow{padding:3px 0}
+  .hlabel.pair{line-height:1.35}
+  footer{margin-top:20px;padding-top:8px;font-size:8.5pt;line-height:1.55}
+  footer p{margin-bottom:4px}
+  .sec-body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px}
+  .cohort{font-size:9pt;min-width:0}
+  .cohort th,.cohort td{padding:3px 2px}
+  .graphic,.seg,.cmp,.hrow,.recs li,.table-wrap,figure{break-inside:avoid}
+  .sec.keep{break-inside:avoid}
+  .newpage{break-before:page}
+  footer{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <span class="tab" aria-hidden="true"></span>
+  <div class="masthead"><span><strong>تحليل مبيعات</strong> متجر هدايا إلكتروني في بريطانيا</span><span>بيانات حقيقية، ديسمبر 2010 إلى نوفمبر 2011</span></div>
+  <h1>متجر هدايا بريطاني يجني 38% من إيرادات سنته في ثلاثة أشهر فقط</h1>
+  <p class="dek">يغطي هذا التحليل 497,782 سطر بيع حقيقي في 18,955 فاتورة. الخريف يصنع السنة، وقلة من العملاء الكبار تصنع معظم الإيرادات. المبالغ بالجنيه الإسترليني (£).</p>
+</header>
+<main>
+<div class="hero">
+  <div class="figures"><div class="fig"><span class="num"><bdi dir="ltr">£9.52</bdi> مليون</span><span class="lbl">إيرادات 12 شهرًا بالجنيه الإسترليني</span></div><div class="fig"><span class="num">18,955</span><span class="lbl">طلبًا، أي فاتورة بيع</span></div><div class="fig"><span class="num">4,292</span><span class="lbl">عميلًا معروفًا برقم عميل</span></div><div class="fig"><span class="num">60%</span><span class="lbl">من إيرادات العملاء المعروفين يجلبها أعلى 10% منهم</span></div></div>
+  
+<figure class="chart hero-chart" aria-label="الإيرادات الشهرية من ديسمبر 2010 إلى نوفمبر 2011">
+  <figcaption class="chart-title">الإيرادات الشهرية بآلاف الجنيهات</figcaption>
+  <div class="annot"><span>سبتمبر إلى نوفمبر: 38% من إيرادات السنة</span></div>
+  <div class="cols"><div class="col"><span class="v">776</span><span class="bar" style="height:45.9%"></span></div><div class="col"><span class="v">593</span><span class="bar" style="height:35.1%"></span></div><div class="col"><span class="v">508</span><span class="bar" style="height:30.1%"></span></div><div class="col"><span class="v">690</span><span class="bar" style="height:40.9%"></span></div><div class="col"><span class="v">515</span><span class="bar" style="height:30.5%"></span></div><div class="col"><span class="v">740</span><span class="bar" style="height:43.8%"></span></div><div class="col"><span class="v">699</span><span class="bar" style="height:41.4%"></span></div><div class="col"><span class="v">688</span><span class="bar" style="height:40.8%"></span></div><div class="col"><span class="v">724</span><span class="bar" style="height:42.9%"></span></div><div class="col hl"><span class="v">1,028</span><span class="bar" style="height:60.9%"></span></div><div class="col hl"><span class="v">1,103</span><span class="bar" style="height:65.3%"></span></div><div class="col hl"><span class="v">1,452</span><span class="bar" style="height:86.0%"></span></div></div>
+  <div class="xlabels"><span><span class="long">ديسمبر</span><span class="short">12</span></span><span><span class="long">يناير</span><span class="short">1</span></span><span><span class="long">فبراير</span><span class="short">2</span></span><span><span class="long">مارس</span><span class="short">3</span></span><span><span class="long">أبريل</span><span class="short">4</span></span><span><span class="long">مايو</span><span class="short">5</span></span><span><span class="long">يونيو</span><span class="short">6</span></span><span><span class="long">يوليو</span><span class="short">7</span></span><span><span class="long">أغسطس</span><span class="short">8</span></span><span><span class="long">سبتمبر</span><span class="short">9</span></span><span><span class="long">أكتوبر</span><span class="short">10</span></span><span><span class="long">نوفمبر</span><span class="short">11</span></span></div>
+  <div class="years"><span style="grid-column:1 / span 1">2010</span><span style="grid-column:2 / span 11">2011</span></div>
+</figure>
+</div>
+
+<section class="sec">
+  <h2>الذروة تصنعها كثرة الطلبات لا كبر حجمها</h2>
+  <div class="sec-body">
+    <div class="text">
+      <p>بين فبراير، أضعف الأشهر، ونوفمبر، أقواها، ارتفع عدد الطلبات من 1,093 إلى 2,751، أي بنسبة 152%. وارتفع عدد العملاء النشطين من 757 إلى 1,660. أما متوسط قيمة الطلب فلم يرتفع إلا 14%.</p>
+      <p>موسم نهاية السنة يجلب إذن عملاء أكثر وطلبات أكثر، لا طلبات أكبر. والصعود يبدأ في سبتمبر ويبلغ قمته في نوفمبر، الذي جلب وحده <bdi dir="ltr">£1.45</bdi> مليون، أي 15% من إيرادات السنة.</p>
+    </div>
+    <figure class="graphic"><figcaption class="chart-title">فبراير، أضعف الأشهر، مقابل نوفمبر، أقواها</figcaption>
+<div class="cmp">
+  <div class="cmp-head"><span>عدد الطلبات</span><span class="chg">زاد 152%</span></div>
+  <div class="hrow slim"><div class="hlabel">فبراير</div><div class="htrack"><span class="hbar soft" style="--f:0.397"></span><span class="hval">1,093</span></div></div>
+  <div class="hrow slim"><div class="hlabel">نوفمبر</div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval">2,751</span></div></div>
+</div>
+<div class="cmp">
+  <div class="cmp-head"><span>العملاء النشطون</span><span class="chg">زاد 119%</span></div>
+  <div class="hrow slim"><div class="hlabel">فبراير</div><div class="htrack"><span class="hbar soft" style="--f:0.456"></span><span class="hval">757</span></div></div>
+  <div class="hrow slim"><div class="hlabel">نوفمبر</div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval">1,660</span></div></div>
+</div>
+<div class="cmp">
+  <div class="cmp-head"><span>متوسط قيمة الطلب</span><span class="chg">زاد 14%</span></div>
+  <div class="hrow slim"><div class="hlabel">فبراير</div><div class="htrack"><span class="hbar soft" style="--f:0.880"></span><span class="hval"><bdi dir="ltr">£465</bdi></span></div></div>
+  <div class="hrow slim"><div class="hlabel">نوفمبر</div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval"><bdi dir="ltr">£528</bdi></span></div></div>
+</div></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>عُشر العملاء يجلبون 60% من الإيرادات</h2>
+  <div class="sec-body">
+    <div class="text">
+      <p>رتبنا 4,292 عميلًا معروفًا حسب ما أنفقوه في السنة. أعلى 10% منهم، وعددهم 430 عميلًا، جلبوا 60.1% من إيراداتهم. وأعلى 1%، أي 43 عميلًا فقط، جلبوا 30.3%. أما النصف الأدنى من العملاء فجلب 8.2% فقط.</p>
+      <p>ينفق العميل الواحد من أعلى 1% في المتوسط ما ينفقه نحو 185 عميلًا من النصف الأدنى. والطلبات هنا طلبات تجار أكثر منها طلبات أفراد: نصف الفواتير فيها 152 قطعة أو أكثر، ومتوسط الفاتورة <bdi dir="ltr">£502</bdi>.</p>
+      <p class="aside">تحليل العملاء يستبعد 1,331 فاتورة بلا رقم عميل، قيمتها <bdi dir="ltr">£1.41</bdi> مليون، أي 14.8% من الإيرادات.</p>
+    </div>
+    <figure class="graphic"><figcaption class="chart-title">حصة كل شريحة من إيرادات العملاء المعروفين</figcaption><div class="hbars"><div class="hrow"><div class="hlabel ">أعلى 1% من العملاء<span class="hnote">43 عميلًا</span></div><div class="htrack"><span class="hbar" style="--f:0.957"></span><span class="hval">30.3%</span></div></div><div class="hrow"><div class="hlabel ">التالون حتى 10%<span class="hnote">387 عميلًا</span></div><div class="htrack"><span class="hbar" style="--f:0.938"></span><span class="hval">29.8%</span></div></div><div class="hrow"><div class="hlabel ">التالون حتى 50%<span class="hnote">1,716 عميلًا</span></div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval">31.7%</span></div></div><div class="hrow"><div class="hlabel ">النصف الأدنى<span class="hnote">2,146 عميلًا</span></div><div class="htrack"><span class="hbar" style="--f:0.259"></span><span class="hval">8.2%</span></div></div></div></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>أقل من ربع العملاء نشطون ومتكررون، ويجلبون ثلثي الإيرادات</h2>
+  <div class="sec-body">
+    <div class="text">
+      <p>قسمنا العملاء حسب أمرين: كم يومًا مضى على آخر طلب لهم حتى نهاية نوفمبر 2011، وكم طلبًا قدموا في السنة. النتيجة خمس شرائح.</p>
+      <p>الأبطال 973 عميلًا، أي 22.7% من العملاء، وجلبوا 67.0% من الإيرادات. الشريحة التي تستحق الانتباه الآن هي «في خطر»: 457 عميلًا قدم كل منهم 4 طلبات أو أكثر، لكن آخر طلب لهم مضى عليه 63 يومًا في الوسيط، في عز الموسم. هؤلاء جلبوا 12.1% من الإيرادات.</p>
+    </div>
+    <figure class="graphic"><figcaption class="chart-title">حصة كل شريحة من العملاء ومن الإيرادات</figcaption>
+<div class="seg">
+  <div class="seg-head"><span class="seg-name">الأبطال</span><span class="seg-n">973 عميلًا</span></div>
+  <div class="seg-def">آخر طلب خلال 31 يومًا، و4 طلبات أو أكثر</div>
+  <div class="hrow slim"><div class="hlabel">العملاء</div><div class="htrack"><span class="hbar soft" style="--f:0.338"></span><span class="hval">22.7%</span></div></div>
+  <div class="hrow slim"><div class="hlabel">الإيرادات</div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval">67.0%</span></div></div>
+</div>
+<div class="seg">
+  <div class="seg-head"><span class="seg-name">في خطر</span><span class="seg-n">457 عميلًا</span></div>
+  <div class="seg-def">4 طلبات أو أكثر، لكن آخر طلب قبل 33 يومًا أو أكثر</div>
+  <div class="hrow slim"><div class="hlabel">العملاء</div><div class="htrack"><span class="hbar soft" style="--f:0.159"></span><span class="hval">10.6%</span></div></div>
+  <div class="hrow slim"><div class="hlabel">الإيرادات</div><div class="htrack"><span class="hbar" style="--f:0.180"></span><span class="hval">12.1%</span></div></div>
+</div>
+<div class="seg">
+  <div class="seg-head"><span class="seg-name">جدد وواعدون</span><span class="seg-n">768 عميلًا</span></div>
+  <div class="seg-def">آخر طلب خلال 31 يومًا، و3 طلبات أو أقل</div>
+  <div class="hrow slim"><div class="hlabel">العملاء</div><div class="htrack"><span class="hbar soft" style="--f:0.267"></span><span class="hval">17.9%</span></div></div>
+  <div class="hrow slim"><div class="hlabel">الإيرادات</div><div class="htrack"><span class="hbar" style="--f:0.093"></span><span class="hval">6.2%</span></div></div>
+</div>
+<div class="seg">
+  <div class="seg-head"><span class="seg-name">يحتاجون تنشيطًا</span><span class="seg-n">582 عميلًا</span></div>
+  <div class="seg-def">آخر طلب قبل 33 إلى 68 يومًا، و3 طلبات أو أقل</div>
+  <div class="hrow slim"><div class="hlabel">العملاء</div><div class="htrack"><span class="hbar soft" style="--f:0.202"></span><span class="hval">13.6%</span></div></div>
+  <div class="hrow slim"><div class="hlabel">الإيرادات</div><div class="htrack"><span class="hbar" style="--f:0.068"></span><span class="hval">4.5%</span></div></div>
+</div>
+<div class="seg">
+  <div class="seg-head"><span class="seg-name">خاملون</span><span class="seg-n">1,512 عميلًا</span></div>
+  <div class="seg-def">آخر طلب قبل 69 يومًا أو أكثر، و3 طلبات أو أقل</div>
+  <div class="hrow slim"><div class="hlabel">العملاء</div><div class="htrack"><span class="hbar soft" style="--f:0.525"></span><span class="hval">35.2%</span></div></div>
+  <div class="hrow slim"><div class="hlabel">الإيرادات</div><div class="htrack"><span class="hbar" style="--f:0.151"></span><span class="hval">10.1%</span></div></div>
+</div></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>أربعة من كل خمسة عملاء جدد لا يعودون في الشهر التالي</h2>
+  <div class="sec-body">
+    <div class="text">
+      <p>تتبعنا كل عميل من شهر أول طلب له. من 3,408 عملاء جدد في 2011، اشترى 20% فقط مرة ثانية في الشهر التالي لأول طلب. وفي الأشهر من الثاني إلى السادس تبقى النسبة قرب 24% في كل شهر.</p>
+      <p>دفعة ديسمبر 2010 أعلى بوضوح، 37% في الشهر التالي، لأنها تضم كل من اشترى في أول شهر من البيانات، وبينهم على الأرجح عملاء قدامى سبق تعاملهم مع المتجر.</p>
+    </div>
+    
+<figure class="graphic">
+  <figcaption class="chart-title">نسبة من اشترى مجددًا بعد كل شهر من أول طلب</figcaption>
+  <div class="table-wrap">
+    <table class="cohort">
+      <thead><tr><th scope="col">شهر أول طلب</th><th scope="col">العملاء</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+      <tbody><tr><th scope="row">ديسمبر 2010</th><td class="size">884</td><td class="base">100%</td><td class="c dark" style="background:rgba(46,111,142,0.83)">37%</td><td class="c dark" style="background:rgba(46,111,142,0.75)">32%</td><td class="c dark" style="background:rgba(46,111,142,0.87)">38%</td><td class="c dark" style="background:rgba(46,111,142,0.83)">36%</td><td class="c dark" style="background:rgba(46,111,142,0.90)">40%</td><td class="c dark" style="background:rgba(46,111,142,0.83)">36%</td></tr><tr><th scope="row">يناير 2011</th><td class="size">415</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.54)">22%</td><td class="c dark" style="background:rgba(46,111,142,0.64)">27%</td><td class="c dark" style="background:rgba(46,111,142,0.56)">23%</td><td class="c dark" style="background:rgba(46,111,142,0.74)">32%</td><td class="c dark" style="background:rgba(46,111,142,0.68)">29%</td><td class="c dark" style="background:rgba(46,111,142,0.60)">25%</td></tr><tr><th scope="row">فبراير 2011</th><td class="size">380</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.48)">19%</td><td class="c" style="background:rgba(46,111,142,0.48)">19%</td><td class="c dark" style="background:rgba(46,111,142,0.68)">29%</td><td class="c dark" style="background:rgba(46,111,142,0.64)">27%</td><td class="c dark" style="background:rgba(46,111,142,0.59)">24%</td><td class="c dark" style="background:rgba(46,111,142,0.61)">26%</td></tr><tr><th scope="row">مارس 2011</th><td class="size">452</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.40)">15%</td><td class="c dark" style="background:rgba(46,111,142,0.61)">25%</td><td class="c" style="background:rgba(46,111,142,0.50)">20%</td><td class="c" style="background:rgba(46,111,142,0.55)">22%</td><td class="c" style="background:rgba(46,111,142,0.44)">17%</td><td class="c dark" style="background:rgba(46,111,142,0.64)">27%</td></tr><tr><th scope="row">أبريل 2011</th><td class="size">300</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.52)">21%</td><td class="c" style="background:rgba(46,111,142,0.51)">20%</td><td class="c" style="background:rgba(46,111,142,0.52)">21%</td><td class="c" style="background:rgba(46,111,142,0.50)">20%</td><td class="c dark" style="background:rgba(46,111,142,0.56)">23%</td><td class="c" style="background:rgba(46,111,142,0.54)">22%</td></tr><tr><th scope="row">مايو 2011</th><td class="size">284</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.48)">19%</td><td class="c" style="background:rgba(46,111,142,0.45)">17%</td><td class="c" style="background:rgba(46,111,142,0.45)">17%</td><td class="c" style="background:rgba(46,111,142,0.52)">21%</td><td class="c dark" style="background:rgba(46,111,142,0.57)">23%</td><td class="c dark" style="background:rgba(46,111,142,0.63)">26%</td></tr><tr><th scope="row">يونيو 2011</th><td class="size">242</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.45)">17%</td><td class="c" style="background:rgba(46,111,142,0.42)">16%</td><td class="c dark" style="background:rgba(46,111,142,0.63)">26%</td><td class="c dark" style="background:rgba(46,111,142,0.56)">23%</td><td class="c dark" style="background:rgba(46,111,142,0.76)">33%</td><td class="na"></td></tr><tr><th scope="row">يوليو 2011</th><td class="size">187</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.45)">18%</td><td class="c" style="background:rgba(46,111,142,0.51)">20%</td><td class="c dark" style="background:rgba(46,111,142,0.55)">22%</td><td class="c dark" style="background:rgba(46,111,142,0.65)">27%</td><td class="na"></td><td class="na"></td></tr><tr><th scope="row">أغسطس 2011</th><td class="size">169</td><td class="base">100%</td><td class="c" style="background:rgba(46,111,142,0.50)">20%</td><td class="c dark" style="background:rgba(46,111,142,0.59)">24%</td><td class="c dark" style="background:rgba(46,111,142,0.59)">24%</td><td class="na"></td><td class="na"></td><td class="na"></td></tr><tr><th scope="row">سبتمبر 2011</th><td class="size">299</td><td class="base">100%</td><td class="c dark" style="background:rgba(46,111,142,0.57)">23%</td><td class="c dark" style="background:rgba(46,111,142,0.70)">30%</td><td class="na"></td><td class="na"></td><td class="na"></td><td class="na"></td></tr><tr><th scope="row">أكتوبر 2011</th><td class="size">357</td><td class="base">100%</td><td class="c dark" style="background:rgba(46,111,142,0.57)">24%</td><td class="na"></td><td class="na"></td><td class="na"></td><td class="na"></td><td class="na"></td></tr><tr><th scope="row">نوفمبر 2011</th><td class="size">323</td><td class="base">100%</td><td class="na"></td><td class="na"></td><td class="na"></td><td class="na"></td><td class="na"></td><td class="na"></td></tr></tbody>
+    </table>
+  </div>
+  <p class="fig-note">الأعمدة من 0 إلى 6 هي الأشهر بعد أول طلب. الخانات الفارغة أشهر لم تصل إليها البيانات بعد.</p>
+</figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>خارج بريطانيا، حسابات قليلة كبيرة تجلب معظم الإيرادات</h2>
+  <div class="sec-body">
+    <div class="text">
+      <p>الطلبات من خارج المملكة المتحدة جلبت 15.5% من الإيرادات. هولندا في المقدمة بـ <bdi dir="ltr">£272,161</bdi> من 9 عملاء فقط، ومتوسط طلبها <bdi dir="ltr">£3,024</bdi>، مقابل <bdi dir="ltr">£468</bdi> في المملكة المتحدة. وفي أيرلندا جلب 3 عملاء فقط <bdi dir="ltr">£250,184</bdi>، أي 95% من إيراداتها.</p>
+      <p>ألمانيا وفرنسا مختلفتان: 93 و86 عميلًا، ومتوسط طلب قريب من بريطانيا (<bdi dir="ltr">£466</bdi> و<bdi dir="ltr">£488</bdi>). هذان سوقان فيهما قاعدة عملاء حقيقية يمكن توسيعها.</p>
+    </div>
+    <figure class="graphic"><figcaption class="chart-title">أعلى عشر دول خارج المملكة المتحدة حسب الإيرادات</figcaption><div class="hbars"><div class="hrow"><div class="hlabel ">هولندا<span class="hnote">9 عملاء، متوسط الطلب <bdi dir="ltr">£3,024</bdi></span></div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval"><bdi dir="ltr">£272,161</bdi></span></div></div><div class="hrow"><div class="hlabel ">أيرلندا<span class="hnote">3 عملاء، متوسط الطلب <bdi dir="ltr">£970</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.969"></span><span class="hval"><bdi dir="ltr">£263,710</bdi></span></div></div><div class="hrow"><div class="hlabel ">ألمانيا<span class="hnote">93 عميلًا، متوسط الطلب <bdi dir="ltr">£466</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.729"></span><span class="hval"><bdi dir="ltr">£198,357</bdi></span></div></div><div class="hrow"><div class="hlabel ">فرنسا<span class="hnote">86 عميلًا، متوسط الطلب <bdi dir="ltr">£488</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.654"></span><span class="hval"><bdi dir="ltr">£177,954</bdi></span></div></div><div class="hrow"><div class="hlabel ">أستراليا<span class="hnote">9 عملاء، متوسط الطلب <bdi dir="ltr">£2,466</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.507"></span><span class="hval"><bdi dir="ltr">£138,104</bdi></span></div></div><div class="hrow"><div class="hlabel ">إسبانيا<span class="hnote">29 عميلًا، متوسط الطلب <bdi dir="ltr">£644</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.204"></span><span class="hval"><bdi dir="ltr">£55,418</bdi></span></div></div><div class="hrow"><div class="hlabel ">سويسرا<span class="hnote">21 عميلًا، متوسط الطلب <bdi dir="ltr">£1,061</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.195"></span><span class="hval"><bdi dir="ltr">£53,066</bdi></span></div></div><div class="hrow"><div class="hlabel ">اليابان<span class="hnote">8 عملاء، متوسط الطلب <bdi dir="ltr">£1,969</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.137"></span><span class="hval"><bdi dir="ltr">£37,416</bdi></span></div></div><div class="hrow"><div class="hlabel ">السويد<span class="hnote">8 عملاء، متوسط الطلب <bdi dir="ltr">£1,109</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.134"></span><span class="hval"><bdi dir="ltr">£36,591</bdi></span></div></div><div class="hrow"><div class="hlabel ">بلجيكا<span class="hnote">25 عميلًا، متوسط الطلب <bdi dir="ltr">£379</bdi></span></div><div class="htrack"><span class="hbar" style="--f:0.131"></span><span class="hval"><bdi dir="ltr">£35,639</bdi></span></div></div></div></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>المشترون يأخذون ألوان المنتج الواحد معًا</h2>
+  <div class="sec-body">
+    <div class="text">
+      <p>عددنا كل زوج من المنتجات ظهر في الفاتورة نفسها. أكثر زوج تكرارًا هو <bdi class="en" dir="ltr">Jumbo bag red retrospot</bdi> مع <bdi class="en" dir="ltr">Jumbo bag pink polkadot</bdi>، في 811 فاتورة، أي 4.3% من كل الفواتير.</p>
+      <p>والأزواج العشرة الأولى كلها ألوان أو تصاميم من خط المنتج نفسه. في 83% من الفواتير التي فيها <bdi class="en" dir="ltr">Pink regency teacup and saucer</bdi> يوجد أيضًا <bdi class="en" dir="ltr">Green regency teacup and saucer</bdi>.</p>
+    </div>
+    <figure class="graphic"><figcaption class="chart-title">أكثر عشرة أزواج من المنتجات تكرارًا في الفاتورة نفسها</figcaption><div class="hbars"><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Jumbo bag red retrospot</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Jumbo bag pink polkadot</bdi></div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval">811 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Roses regency teacup and saucer</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Green regency teacup and saucer</bdi></div><div class="htrack"><span class="hbar" style="--f:0.912"></span><span class="hval">740 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Jumbo bag red retrospot</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Jumbo storage bag suki</bdi></div><div class="htrack"><span class="hbar" style="--f:0.863"></span><span class="hval">700 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Jumbo bag red retrospot</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Jumbo shopper vintage red paisley</bdi></div><div class="htrack"><span class="hbar" style="--f:0.813"></span><span class="hval">659 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Lunch bag red retrospot</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Lunch bag suki design</bdi></div><div class="htrack"><span class="hbar" style="--f:0.789"></span><span class="hval">640 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Lunch bag red retrospot</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Lunch bag black skull.</bdi></div><div class="htrack"><span class="hbar" style="--f:0.761"></span><span class="hval">617 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Green regency teacup and saucer</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Pink regency teacup and saucer</bdi></div><div class="htrack"><span class="hbar" style="--f:0.748"></span><span class="hval">607 فواتير</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Alarm clock bakelike red</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Alarm clock bakelike green</bdi></div><div class="htrack"><span class="hbar" style="--f:0.735"></span><span class="hval">596 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Lunch bag red retrospot</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Lunch bag pink polkadot</bdi></div><div class="htrack"><span class="hbar" style="--f:0.730"></span><span class="hval">592 فاتورة</span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Roses regency teacup and saucer</bdi><span class="plus">مع</span><bdi class="en" dir="ltr">Pink regency teacup and saucer</bdi></div><div class="htrack"><span class="hbar" style="--f:0.705"></span><span class="hval">572 فاتورة</span></div></div></div>
+<p class="fig-note">أسماء المنتجات كما يكتبها المتجر بالإنجليزية.</p></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>المرتجعات منخفضة: 2.4% من قيمة المبيعات</h2>
+  <div class="sec-body">
+    <div class="text">
+      <p>ألغى العملاء 3,284 فاتورة في السنة، فيها 8,320 سطرًا قيمتها <bdi dir="ltr">£224,626</bdi>، أي 2.4% من قيمة المبيعات.</p>
+      <p>أعلى قيمة ملغاة لمنتج <bdi class="en" dir="ltr">Regency cakestand 3 tier</bdi>، لكنها 5.7% فقط من مبيعاته. بعض النسب العالية سببها إلغاء طلب كبير واحد، مثل <bdi class="en" dir="ltr">Pantry chopping board</bdi> الذي أُلغي 83% من مبيعاته في 6 أسطر فقط. هذه حالات تستحق سؤال العميل عن السبب قبل مراجعة المنتج نفسه.</p>
+      <p class="aside">استُبعد طلبان ضخمان أُدخلا بالخطأ وأُلغيا خلال دقائق، فلا يظهران في المبيعات ولا في المرتجعات.</p>
+    </div>
+    <figure class="graphic"><figcaption class="chart-title">أعلى المنتجات قيمةً في الفواتير الملغاة</figcaption><div class="hbars"><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Regency cakestand 3 tier</bdi><span class="hnote">5.7% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:1.000"></span><span class="hval"><bdi dir="ltr">£9,593</bdi></span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">White hanging heart t-light holder</bdi><span class="hnote">6.4% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:0.690"></span><span class="hval"><bdi dir="ltr">£6,621</bdi></span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Fairy cake flannel assorted colour</bdi><span class="hnote">36.7% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:0.683"></span><span class="hval"><bdi dir="ltr">£6,554</bdi></span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Pantry chopping board</bdi><span class="hnote">82.7% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:0.501"></span><span class="hval"><bdi dir="ltr">£4,803</bdi></span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Doormat fairy cake</bdi><span class="hnote">19.2% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:0.475"></span><span class="hval"><bdi dir="ltr">£4,555</bdi></span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Gin + tonic diet metal sign</bdi><span class="hnote">14.4% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:0.394"></span><span class="hval"><bdi dir="ltr">£3,775</bdi></span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Tea time party bunting</bdi><span class="hnote">28.6% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:0.385"></span><span class="hval"><bdi dir="ltr">£3,693</bdi></span></div></div><div class="hrow"><div class="hlabel pair"><bdi class="en" dir="ltr">Feltcraft doll molly</bdi><span class="hnote">29.8% من مبيعاته</span></div><div class="htrack"><span class="hbar" style="--f:0.366"></span><span class="hval"><bdi dir="ltr">£3,510</bdi></span></div></div></div>
+<p class="fig-note">النسبة بجانب كل منتج هي قيمة ما أُلغي منه مقسومة على قيمة مبيعاته في السنة.</p></figure>
+  </div>
+</section>
+
+<section class="sec keep">
+  <h2>خمس خطوات عملية لصاحب المتجر قبل الموسم القادم</h2>
+  <ul class="recs"><li><strong>جهّز الموسم قبل نهاية أغسطس.</strong> سبتمبر إلى نوفمبر تجلب 38% من الإيرادات، ونوفمبر وحده 15%. المخزون والحملات يجب أن تكون جاهزة قبل أن يبدأ الصعود.</li><li><strong>خصص متابعة شخصية لأكبر 430 عميلًا.</strong> هؤلاء يجلبون 60% من إيرادات العملاء المعروفين. أي تراجع في طلباتهم يظهر فورًا في النتائج، فالأفضل أن يعرف كل منهم شخصًا يتابعه بالاسم.</li><li><strong>تواصل مع 457 عميلًا متكررًا توقفوا عن الطلب.</strong> مجموعة «في خطر» جلبت 12% من الإيرادات. رسالة شخصية أو عرض قبل الموسم قد يعيد جزءًا منهم.</li><li><strong>اجعل الطلب الثاني هدفًا بحد ذاته.</strong> أربعة من كل خمسة عملاء جدد لا يشترون في الشهر التالي. رسالة متابعة بعد أسبوعين من الطلب الأول، مع عرض على الطلب الثاني، تعالج أضعف نقطة في رحلة العميل.</li><li><strong>اعرض ألوان المنتج الواحد مجموعةً واحدة.</strong> المشترون يجمعون ألوان أكياس Jumbo وأكياس الغداء وفناجين Regency في الفاتورة نفسها. باقة جاهزة أو اقتراح الألوان الأخرى عند الإضافة إلى السلة يسهل عليهم ما يفعلونه أصلًا.</li></ul>
+</section>
+</main>
+
+<footer>
+  <p>المصدر:</p>
+  <p class="cite">Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5BW33">https://doi.org/10.24432/C5BW33</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p>الملف الأصلي فيه 541,909 أسطر. بعد التنظيف بقي 497,782 سطر بيع، واستُبعد 44,127 سطرًا: صفوف مكررة، وفواتير ملغاة حُسبت مرتجعات، ورموز ليست منتجات مثل البريد والرسوم، وأسطر بكمية أو سعر صفر أو أقل، وأيام ديسمبر 2011 التسعة لأن الشهر غير مكتمل. الخطوات كاملة في <a href="analysis.ipynb">analysis.ipynb</a> وفي ورقة سجل التنظيف في <a href="sales-dashboard.xlsx">ملف Excel</a>.</p>
+  <p>هذا تحليل مستقل لغرض العرض، ولا علاقة له بالمتجر صاحب البيانات.</p>
+  <p class="by">تحليل وإعداد: عبدالقادر الكرش</p>
+</footer>
+</div>
+</body>
+</html>

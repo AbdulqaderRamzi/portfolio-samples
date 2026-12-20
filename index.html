@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نماذج أعمال عبدالقادر الكرش</title>
+  <meta name="claude:search" content="معرض نماذج أعمال لمطوّر برمجيات بالعربية. يعرض موقع طلبات لمطعم يعمل على الجوال، ولوحة مبيعات Excel تفاعلية، وتقرير تحليل بيانات مبنيًا على بيانات حقيقية منشورة. تصميم يشبه صفحة تحليل في صحيفة أسبوعية، أبيض مع خطوط فاصلة ولمسة حمراء. Portfolio, case studies, freelance work samples.">
+  <meta name="description" content="نماذج عملية تعمل الآن: موقع طلبات لمطعم عبر واتساب، لوحة مبيعات Excel تفاعلية، وتقرير تحليل بيانات على بيانات حقيقية.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23e3120b'/><path d='M9 23V9h4l6 9V9h4v14h-4l-6-9v9z' fill='%23fff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #10191e);
+      --ink: light-dark(#121212, #eef2f4);
+      --muted: light-dark(#5b6670, #a7b4bc);
+      --rule: light-dark(#d5dde2, #2a3a43);
+      --panel: light-dark(#e3ecf0, #172730);
+      --red: #e3120b;
+      --slate: light-dark(#2e6f8e, #7fb6d0);
+    }
+    :root[data-theme=light] { color-scheme: light; }
+    :root[data-theme=dark] { color-scheme: dark; }
+    * { box-sizing: border-box; min-width: 0; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.75 "IBM Plex Sans Arabic", Tahoma, sans-serif;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+    .band {
+      padding-block: clamp(28px, 4vw, 64px);
+      padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+      padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+    }
+    .inner { max-width: 1240px; margin-inline: auto; }
+
+    .mast { padding-top: 0; border-bottom: 1px solid var(--rule); }
+    .tab {
+      display: inline-block;
+      padding: 10px 18px 8px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .mast h1 {
+      margin: 28px 0 14px;
+      max-width: 20ch;
+      font: 700 clamp(34px, 5.2vw, 56px)/1.25 Amiri, "Times New Roman", serif;
+      animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .dek { margin: 0; max-width: 62ch; color: var(--muted); font-size: 19px; animation: rise 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .by { margin: 22px 0 0; font-weight: 600; }
+    .by span { color: var(--muted); font-weight: 400; }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule); }
+    .jump a { text-decoration: none; font-weight: 500; color: var(--slate); }
+    .jump a:hover { color: var(--red); }
+
+    .work { border-bottom: 1px solid var(--rule); }
+    .work .inner { display: grid; gap: 28px; align-items: start; }
+    .shot {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .shot.full img { aspect-ratio: auto; }
+    .shot:hover img { transform: scale(1.025); }
+    .kind { margin: 0; color: var(--red); font-weight: 600; font-size: 15px; }
+    .work h2 { margin: 6px 0 12px; font: 700 clamp(28px, 3.4vw, 40px)/1.3 Amiri, "Times New Roman", serif; }
+    .work p { margin: 0 0 14px; }
+    .gets { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--rule); }
+    .gets li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .gets b { font-weight: 600; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1.5px solid var(--ink);
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .btn.main { background: var(--ink); color: var(--bg); }
+    .btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+    .note { margin-top: 14px !important; font-size: 14px; color: var(--muted); }
+
+    .terms { background: var(--panel); }
+    .terms h2 { margin: 0 0 22px; font: 700 clamp(26px, 3vw, 36px)/1.3 Amiri, "Times New Roman", serif; }
+    .cols { display: grid; gap: 0; }
+    .cols div { padding: 18px 0; border-top: 1px solid var(--rule); }
+    .cols strong { display: block; font: 700 clamp(30px, 4vw, 44px)/1.2 Amiri, "Times New Roman", serif; color: var(--red); }
+    .cols span { display: block; font-weight: 600; margin-top: 4px; }
+    .cols p { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+
+    footer { font-size: 14px; color: var(--muted); }
+    footer .inner { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media (min-width: 900px) {
+      .work .inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; }
+      .work:nth-of-type(odd) .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+      .work:nth-of-type(odd) .shot { order: 2; }
+      .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cols div + div { padding-inline-start: 28px; border-inline-start: 1px solid var(--rule); }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast band">
+    <div class="inner">
+      <span class="tab">نماذج أعمال</span>
+      <h1>ثلاثة أعمال كاملة تعمل الآن، افتحها وجرّبها قبل أن تطلب</h1>
+      <p class="dek">موقع طلبات لمطعم يعمل على الجوال، لوحة Excel تتغير أرقامها بضغطة، وتقرير تحليل مبني على بيانات مبيعات حقيقية منشورة للعامة. كل واحد منها يمكن تنفيذه لنشاطك ببياناتك.</p>
+      <p class="by">عبدالقادر الكرش <span>مطوّر برمجيات</span></p>
+      <nav class="jump" aria-label="الأعمال">
+        <a href="#restaurant">موقع المطعم</a>
+        <a href="#excel">لوحة Excel</a>
+        <a href="#report">تقرير التحليل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="work band" id="restaurant">
+      <div class="inner">
+        <figure class="shot"><img src="assets/restaurant.png" alt="الصفحة الرئيسية لموقع مطعم سفرة السدو النموذجي" width="1440" height="900"></figure>
+        <div>
+          <p class="kind">موقع ويب</p>
+          <h2>موقع مطعم يستقبل الطلبات على واتساب</h2>
+          <p>منيو بالأقسام والبحث، سلة بحد أدنى للطلب ورسوم توصيل، ورسالة طلب مرتبة تصل للمطبخ مباشرة. الهوية مرسومة خصيصًا من نقش السدو، بلا صور جاهزة.</p>
+          <ul class="gets">
+            <li><b>تعديل سهل:</b> الأسعار والأصناف كلها في ملف واحد.</li>
+            <li><b>بدون اشتراك شهري:</b> يعمل على استضافة مجانية.</li>
+            <li><b>للطاولات:</b> صفحة كود QR جاهزة للطباعة.</li>
+          </ul>
+          <div class="links">
+            <a class="btn main" href="restaurant/">افتح الموقع</a>
+            <a class="btn" href="restaurant/qr.html">صفحة QR</a>
+          </div>
+          <p class="note">اسم المطعم تجريبي، ولا تصل الطلبات لأي رقم.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="work band" id="excel">
+      <div class="inner">
+        <figure class="shot full"><img src="assets/excel-dashboard.png" alt="لوحة مبيعات Excel مع مؤشرات ورسوم بيانية" width="1615" height="1396"></figure>
+        <div>
+          <p class="kind">Excel</p>
+          <h2>لوحة مبيعات تتحدث وحدها عند اختيار الدولة أو الربع</h2>
+          <p>سنة كاملة من مبيعات متجر إلكتروني حقيقي بعد تنظيفها: مرتجعات مستبعدة، أسعار خاطئة محذوفة، وكل خطوة مسجلة في ورقة خاصة. المؤشرات والرسوم معادلات حية، لا صور ثابتة.</p>
+          <ul class="gets">
+            <li><b>تصفية بقائمة منسدلة:</b> الدولة والفترة.</li>
+            <li><b>سجل تنظيف:</b> كل تعديل على البيانات وعدد صفوفه.</li>
+            <li><b>يفتح في أي Excel:</b> بدون إضافات أو وحدات ماكرو.</li>
+          </ul>
+          <div class="links">
+            <a class="btn main" href="sales/sales-dashboard.xlsx" download>تحميل ملف Excel</a>
+          </div>
+          <p class="note">البيانات: UCI Online Retail، منشورة برخصة CC BY 4.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="work band" id="report">
+      <div class="inner">
+        <figure class="shot"><img src="assets/report.png" alt="الصفحة الأولى من تقرير تحليل البيانات" width="1440" height="900"></figure>
+        <div>
+          <p class="kind">تحليل بيانات بلغة Python</p>
+          <h2>تقرير يجيب صاحب المتجر: من عملاؤك، ومتى يعودون، وماذا يشترون معًا</h2>
+          <p>تحليل نفس البيانات الحقيقية: الاتجاه الشهري، تركّز الإيراد في كبار العملاء، تقسيم العملاء حسب سلوكهم، نسب العودة شهرًا بعد شهر، والمنتجات التي تُشترى معًا، ثم توصيات عملية.</p>
+          <ul class="gets">
+            <li><b>تقرير مقروء:</b> صفحة ويب ونسخة PDF.</li>
+            <li><b>قابل للتكرار:</b> ملف التحليل كاملًا لإعادة التشغيل على بيانات جديدة.</li>
+            <li><b>أرقام موثقة:</b> كل رقم محسوب من البيانات مباشرة.</li>
+          </ul>
+          <div class="links">
+            <a class="btn main" href="sales/report.html">اقرأ التقرير</a>
+            <a class="btn" href="sales/report.pdf" download>PDF</a>
+            <a class="btn" href="sales/analysis.ipynb" download>ملف التحليل</a>
+          </div>
+          <p class="note">تحليل مستقل للعرض، غير مرتبط بالمتجر صاحب البيانات.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="terms band">
+      <div class="inner">
+        <h2>كيف أعمل</h2>
+        <div class="cols">
+          <div><strong>24 ساعة</strong><span>أول معاينة</span><p>ترى نسخة أولى تعمل قبل أن يكتمل العمل.</p></div>
+          <div><strong>سعر ثابت</strong><span>نطاق مكتوب</span><p>ما يشمله العمل وما لا يشمله مكتوب قبل البدء.</p></div>
+          <div><strong>بلا مفاجآت</strong><span>التكاليف واضحة</span><p>الاستضافة أو الدومين إن احتجتها تُدفع من حسابك أنت، وتبقى باسمك.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band">
+    <div class="inner">
+      <span>تصميم وتنفيذ عبدالقادر الكرش</span>
+      <span>الأسماء في نموذج المطعم تجريبية. بيانات Excel والتقرير: Chen, D. (2015). Online Retail. UCI Machine Learning Repository.</span>
+    </div>
+  </footer>
+</body>
+</html>
