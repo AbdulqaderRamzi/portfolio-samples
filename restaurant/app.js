@@ -1,6 +1,10 @@
 // A function, not a bare block: Safari 16 loses the variables of a block in the functions declared there.
 (() => {
-  const R = window.RESTAURANT;
+  const english = document.documentElement.lang === "en";
+  const say = (arabic, inEnglish) => (english ? inEnglish : arabic);
+  const local = ({ en, ...arabic }) => (english ? { ...arabic, ...en } : arabic);
+  const R = local(window.RESTAURANT);
+  R.categories = R.categories.map((c) => ({ ...local(c), items: c.items.map(local) }));
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -44,17 +48,17 @@
     const open = h >= R.openHour && h < R.closeHour;
     const status = $("#status");
     status.classList.toggle("closed", !open);
-    $("span", status).textContent = open ? "مفتوح الآن" : "مغلق الآن، نفتح " + R.openHour + " صباحًا";
+    $("span", status).textContent = open ? say("مفتوح الآن", "Open now") : say(`مغلق الآن، نفتح ${R.openHour} صباحًا`, `Closed, opens at ${R.openHour} am`);
   }
 
   // ---------- menu ----------
   function control(id) {
     const q = cart[id] || 0;
-    if (!q) return `<button class="add" type="button" data-act="add" data-id="${id}" aria-label="أضف ${esc(byId[id].name)}">${PLUS}</button>`;
-    return `<div class="stepper" role="group" aria-label="الكمية">
-      <button type="button" data-act="inc" data-id="${id}" aria-label="زيادة">+</button>
+    if (!q) return `<button class="add" type="button" data-act="add" data-id="${id}" aria-label="${say("أضف", "Add")} ${esc(byId[id].name)}">${PLUS}</button>`;
+    return `<div class="stepper" role="group" aria-label="${say("الكمية", "Quantity")}">
+      <button type="button" data-act="inc" data-id="${id}" aria-label="${say("زيادة", "One more")}">+</button>
       <span aria-live="polite">${q}</span>
-      <button type="button" data-act="dec" data-id="${id}" aria-label="إنقاص">−</button>
+      <button type="button" data-act="dec" data-id="${id}" aria-label="${say("إنقاص", "One less")}">−</button>
     </div>`;
   }
 
@@ -64,7 +68,7 @@
 
     $("#menu-list").innerHTML = R.categories.map((c) => `
       <section class="cat" id="cat-${c.id}" data-cat="${c.id}">
-        <h2>${esc(c.name)} <small>${c.items.length} أصناف</small></h2>
+        <h2>${esc(c.name)} <small>${c.items.length} ${say("أصناف", "items")}</small></h2>
         ${c.items.map((i) => `
         <article class="item" data-find="${esc((i.name + " " + i.desc).toLowerCase())}">
           <div>
@@ -193,11 +197,11 @@
     $("#lines").innerHTML = t.count
       ? t.lines.map((l) => `
         <li>
-          <div><strong>${esc(l.item.name)}</strong><small>${money(l.item.price)} للواحد</small></div>
+          <div><strong>${esc(l.item.name)}</strong><small>${money(l.item.price)} ${say("للواحد", "each")}</small></div>
           ${control(l.item.id)}
           <span class="sum">${money(l.sum)}</span>
         </li>`).join("")
-      : `<li class="empty">الطلب فارغ. أضف أطباقك من المنيو.</li>`;
+      : `<li class="empty">${say("الطلب فارغ. أضف أطباقك من المنيو.", "Your order is empty. Add dishes from the menu.")}</li>`;
 
     $("#sum-sub").textContent = money(t.subtotal);
     $("#sum-del").textContent = money(t.delivery);
@@ -206,7 +210,8 @@
     const short = R.minOrder - t.subtotal;
     const warn = $("#min-warn");
     warn.hidden = t.count === 0 || short <= 0;
-    warn.textContent = short > 0 ? `الحد الأدنى للطلب ${money(R.minOrder)}. أضف ${money(short)} لإكمال الطلب.` : "";
+    warn.textContent = short > 0 ? say(`الحد الأدنى للطلب ${money(R.minOrder)}. أضف ${money(short)} لإكمال الطلب.`,
+      `The minimum order is ${money(R.minOrder)}. Add ${money(short)} more to order.`) : "";
     $("#send").disabled = t.count === 0 || short > 0;
     if (t.count === 0 && !$("#sheet").hidden) close();
   }
@@ -234,19 +239,19 @@
     const t = totals();
     const d = new FormData(form);
     return [
-      `طلب جديد من موقع ${R.name}`,
+      say(`طلب جديد من موقع ${R.name}`, `New order from the ${R.name} website`),
       "",
       ...t.lines.map((l) => `${l.qty} × ${l.item.name}  ${money(l.sum)}`),
       "",
-      `المجموع: ${money(t.subtotal)}`,
-      `التوصيل: ${money(t.delivery)}`,
-      `الإجمالي: ${money(t.total)}`,
+      `${say("المجموع", "Subtotal")}: ${money(t.subtotal)}`,
+      `${say("التوصيل", "Delivery")}: ${money(t.delivery)}`,
+      `${say("الإجمالي", "Total")}: ${money(t.total)}`,
       "",
-      `الاسم: ${d.get("name")}`,
-      `المنطقة: ${d.get("area")}`,
-      `العنوان: ${d.get("address") || "-"}`,
-      `الدفع: ${d.get("pay")}`,
-      `ملاحظات: ${d.get("notes") || "-"}`
+      `${say("الاسم", "Name")}: ${d.get("name")}`,
+      `${say("المنطقة", "Area")}: ${d.get("area")}`,
+      `${say("العنوان", "Address")}: ${d.get("address") || "-"}`,
+      `${say("الدفع", "Payment")}: ${d.get("pay")}`,
+      `${say("ملاحظات", "Notes")}: ${d.get("notes") || "-"}`
     ].join("\n");
   }
 
@@ -261,7 +266,7 @@
   }
 
   // ---------- for assistant.js ----------
-  window.ORDER = { byId, money, control, onPick, setQty, totals, open };
+  window.ORDER = { R, say, byId, money, control, onPick, setQty, totals, open };
 
   // ---------- start ----------
   fillTexts();

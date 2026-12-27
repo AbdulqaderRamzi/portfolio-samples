@@ -31,11 +31,11 @@ img, svg { max-width: 100%; }
 .top {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
   padding: 14px max(5vw, 16px);
   background: #fff;
 }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand { flex: none; display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .mark { width: 40px; height: 40px; flex: none; }
 .word { font: 700 30px/1 var(--ruqaa); color: var(--ink); padding-bottom: 4px; }
 .links { display: none; gap: 28px; margin-inline-start: auto; }
@@ -51,6 +51,31 @@ img, svg { max-width: 100%; }
   color: #1f7a45;
 }
 .links + .status { margin-inline-start: 0; }
+.lang {
+  flex: none;
+  margin-inline-start: auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+.lang:hover { border-color: var(--ink); }
+.lang[lang="ar"] { padding-bottom: 6px; font-size: 18px; }
+
+/* English */
+html[lang="en"] .only-ar { display: none; }
+html[lang="en"] :is(h1, h2, .facts dd, .big dd) { word-spacing: 0.12em; }
+html[lang="en"] .hero h1 { max-width: 20ch; }
+html[lang="en"] .stepper { flex-direction: row-reverse; }
+@media (max-width: 719px) {
+  html[lang="en"] .top .word { max-width: 4.1em; font-size: 21px; }
+}
 .status i {
   width: 9px;
   height: 9px;
@@ -319,7 +344,8 @@ img, svg { max-width: 100%; }
   gap: 14px;
   width: min(560px, calc(100% - 32px));
   min-height: 58px;
-  padding: 0 10px 0 20px;
+  padding-block: 0;
+  padding-inline: 10px 20px;
   border: 0;
   border-radius: 999px;
   background: var(--ink);
@@ -355,6 +381,7 @@ img, svg { max-width: 100%; }
 }
 
 /* order sheet */
+html[dir="ltr"] { --drawer: 40px; }
 .shade { position: fixed; inset: 0; z-index: 40; background: rgba(29, 21, 18, 0.5); animation: fade 0.25s both; }
 .sheet {
   position: fixed;
@@ -408,7 +435,7 @@ img, svg { max-width: 100%; }
 .lines li.empty { display: block; text-align: center; color: var(--muted); }
 .lines strong { font-weight: 600; }
 .lines small { display: block; color: var(--muted); font-size: 13px; }
-.lines .sum { grid-column: 1 / -1; text-align: left; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines .sum { grid-column: 1 / -1; text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
 .lines .stepper { height: 38px; animation: none; }
 .lines .stepper button { width: 34px; height: 34px; font-size: 18px; }
 .sums { margin: 10px 0 0; }
@@ -442,7 +469,8 @@ img, svg { max-width: 100%; }
   max-width: 92%;
   margin-inline-start: auto;
   padding: 10px 12px 6px;
-  border-radius: 14px 14px 14px 4px;
+  border-radius: 14px;
+  border-end-end-radius: 4px;
   background: #d9fdd3;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
   animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -536,7 +564,7 @@ aiconnect-chat {
 @keyframes bump { 50% { transform: translate(-50%, 0) scale(1.05); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes sheet { from { transform: translateY(40px); opacity: 0; } }
-@keyframes drawer { from { transform: translateX(-40px); opacity: 0; } }
+@keyframes drawer { from { transform: translateX(var(--drawer, -40px)); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -545,6 +573,8 @@ aiconnect-chat {
 }
 
 @media (min-width: 720px) {
+  .top { gap: 24px; }
+  .lang { margin-inline-start: 0; }
   .links { display: flex; }
 }
 @media (min-width: 960px) {
@@ -553,12 +583,13 @@ aiconnect-chat {
   .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .visit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .sheet {
-    left: 0;
-    right: auto;
+    inset-inline: auto 0;
     top: 0;
     width: 440px;
     max-height: none;
-    border-radius: 0 24px 24px 0;
+    border-radius: 0;
+    border-start-start-radius: 24px;
+    border-end-start-radius: 24px;
     animation-name: drawer;
   }
 }

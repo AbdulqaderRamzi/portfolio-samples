@@ -3,7 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>سفرة السدو | اطلب أونلاين</title>
+  <script>
+    // The language: ?lang=en or ?lang=ar, then the visitor's last choice, then Arabic for a browser that lists Arabic.
+    (() => {
+      const KEY = "sufrat-alsadu-lang";
+      const known = (lang) => (["ar", "en"].includes(lang) ? lang : null);
+      let lang = known(new URLSearchParams(location.search).get("lang"));
+      try {
+        if (lang) localStorage.setItem(KEY, lang);
+        lang ??= known(localStorage.getItem(KEY));
+      } catch { /* storage may be blocked */ }
+      lang ??= navigator.languages.some((l) => l.startsWith("ar")) ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    })();
+  </script>
+  <title data-en="Sufrat Al Sadu | Order online">سفرة السدو | اطلب أونلاين</title>
   <meta name="description" content="منيو سفرة السدو: أكل البيت الكويتي مع طلب مباشر عبر واتساب.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#7e1a1a">
@@ -29,7 +44,7 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#top" aria-label="سفرة السدو، الرئيسية">
+    <a class="brand" href="#top" aria-label="سفرة السدو، الرئيسية" data-en-aria-label="Sufrat Al Sadu, home">
       <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
         <rect width="40" height="40" rx="9" fill="#1d1512"/>
         <path d="M20 6l14 14-14 14L6 20z" fill="#b3262a"/>
@@ -38,30 +53,31 @@
       </svg>
       <span class="word" data-r="name"></span>
     </a>
-    <nav class="links" aria-label="روابط">
-      <a href="#menu">المنيو</a>
-      <a href="#visit">الموقع والساعات</a>
+    <nav class="links" aria-label="روابط" data-en-aria-label="Links">
+      <a href="#menu" data-en="Menu">المنيو</a>
+      <a href="#visit" data-en="Location and hours">الموقع والساعات</a>
     </nav>
     <span id="status" class="status"><i></i><span></span></span>
+    <a class="lang" href="?lang=en" lang="en" aria-label="English" data-en="ع" data-en-href="?lang=ar" data-en-lang="ar" data-en-aria-label="العربية">EN</a>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="copy">
         <h1 data-r="tagline"></h1>
-        <p>مجبوس ومطبق ومشاوي على الفحم. اختر أطباقك، ويصل طلبك للمطبخ على واتساب برسالة واحدة مرتبة.</p>
+        <p data-en="Machboos, mutabbaq and charcoal grills. Pick your dishes, and the kitchen gets your order on WhatsApp in one clear message.">مجبوس ومطبق ومشاوي على الفحم. اختر أطباقك، ويصل طلبك للمطبخ على واتساب برسالة واحدة مرتبة.</p>
         <div class="cta">
-          <a class="btn gold" href="#menu">اطلب الآن</a>
-          <a class="btn line" href="qr.html">كود المنيو للطاولات</a>
+          <a class="btn gold" href="#menu" data-en="Order now">اطلب الآن</a>
+          <a class="btn line only-ar" href="qr.html">كود المنيو للطاولات</a>
         </div>
         <dl class="facts">
-          <div><dt>التوصيل</dt><dd data-r="deliveryFee"></dd></div>
-          <div><dt>يصلك خلال</dt><dd data-r="deliveryTime"></dd></div>
-          <div><dt>الحد الأدنى</dt><dd data-r="minOrder"></dd></div>
+          <div><dt data-en="Delivery">التوصيل</dt><dd data-r="deliveryFee"></dd></div>
+          <div><dt data-en="Arrives in">يصلك خلال</dt><dd data-r="deliveryTime"></dd></div>
+          <div><dt data-en="Minimum">الحد الأدنى</dt><dd data-r="minOrder"></dd></div>
         </dl>
       </div>
 
-      <figure class="art" aria-label="رسم لصينية مجبوس دجاج مع دقوس وليمون واستكانة كرك">
+      <figure class="art" aria-label="رسم لصينية مجبوس دجاج مع دقوس وليمون واستكانة كرك" data-en-aria-label="Drawing of a tray of chicken machboos with daqoos, lemon and tea">
         <svg viewBox="0 0 600 560" role="img">
           <defs>
             <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
@@ -161,29 +177,29 @@
       <div class="find">
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="search" type="search" placeholder="ابحث في المنيو" aria-label="بحث في المنيو">
+          <input id="search" type="search" placeholder="ابحث في المنيو" aria-label="بحث في المنيو" data-en-placeholder="Search the menu" data-en-aria-label="Search the menu">
         </label>
         <button id="ask" class="ask" type="button" aria-haspopup="dialog" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z" fill="#e8a317"/><path d="M12 8l4 4-4 4-4-4z" fill="#1d1512"/></svg>
-          <span>اسأل</span>
+          <span data-en="Ask">اسأل</span>
         </button>
       </div>
-      <nav id="tabs" class="tabs" aria-label="أقسام المنيو"><span class="ink" aria-hidden="true"></span></nav>
+      <nav id="tabs" class="tabs" aria-label="أقسام المنيو" data-en-aria-label="Menu sections"><span class="ink" aria-hidden="true"></span></nav>
     </div>
 
     <div id="menu-list" class="menu"></div>
-    <p id="none" class="none" hidden>لا يوجد صنف بهذا الاسم.</p>
+    <p id="none" class="none" hidden data-en="No dish has this name.">لا يوجد صنف بهذا الاسم.</p>
 
     <section class="visit" id="visit">
       <div class="story">
-        <h2>طبخ البيت، بالطريقة نفسها كل يوم</h2>
-        <p>نبدأ الطبخ من أول اليوم بمكونات طازجة، والرز يُطبخ على دفعات حتى يصلك ساخنًا. الطلبات تصل للمطبخ مرتبة على واتساب، فلا تضيع ملاحظة ولا يتأخر طلب.</p>
+        <h2 data-en="Home cooking, the same way every day">طبخ البيت، بالطريقة نفسها كل يوم</h2>
+        <p data-en="We start cooking early with fresh ingredients, and the rice is made in batches so it reaches you hot. Orders reach the kitchen in order on WhatsApp, so no note gets lost and no order runs late.">نبدأ الطبخ من أول اليوم بمكونات طازجة، والرز يُطبخ على دفعات حتى يصلك ساخنًا. الطلبات تصل للمطبخ مرتبة على واتساب، فلا تضيع ملاحظة ولا يتأخر طلب.</p>
         <dl class="big">
-          <div><dt>ساعات العمل</dt><dd data-r="hoursText"></dd></div>
-          <div><dt>المنطقة</dt><dd data-r="area"></dd></div>
+          <div><dt data-en="Opening hours">ساعات العمل</dt><dd data-r="hoursText"></dd></div>
+          <div><dt data-en="Area">المنطقة</dt><dd data-r="area"></dd></div>
         </dl>
       </div>
-      <iframe class="map" title="خريطة منطقة السالمية" loading="lazy"
+      <iframe class="map" title="خريطة منطقة السالمية" data-en-title="Map of Salmiya" loading="lazy"
         src="https://www.openstreetmap.org/export/embed.html?bbox=48.055%2C29.322%2C48.105%2C29.348&amp;layer=mapnik"></iframe>
     </section>
   </main>
@@ -192,22 +208,22 @@
     <div class="sadu" aria-hidden="true"></div>
     <div class="foot-in">
       <span class="word" data-r="name"></span>
-      <a href="qr.html">كود QR للطباعة</a>
-      <span class="credit">تصميم وتنفيذ عبدالقادر الكرش</span>
+      <a class="only-ar" href="qr.html">كود QR للطباعة</a>
+      <span class="credit" data-en="Designed and built by Abdulqader Alkarsh">تصميم وتنفيذ عبدالقادر الكرش</span>
     </div>
   </footer>
 
-  <button id="bar" class="bar" type="button" aria-label="عرض الطلب">
+  <button id="bar" class="bar" type="button" aria-label="عرض الطلب" data-en-aria-label="View the order">
     <span class="count"><b id="bar-count">0</b></span>
-    <span>عرض الطلب</span>
+    <span data-en="View the order">عرض الطلب</span>
     <b id="bar-total" class="bar-total"></b>
   </button>
 
   <div id="shade" class="shade" hidden></div>
-  <aside id="sheet" class="sheet" hidden tabindex="-1" aria-label="طلبك">
+  <aside id="sheet" class="sheet" hidden tabindex="-1" aria-label="طلبك" data-en-aria-label="Your order">
     <div class="sheet-head">
-      <h2>طلبك</h2>
-      <button id="close" class="x" type="button" aria-label="إغلاق">
+      <h2 data-en="Your order">طلبك</h2>
+      <button id="close" class="x" type="button" aria-label="إغلاق" data-en-aria-label="Close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -216,41 +232,50 @@
       <div class="receipt">
         <ul id="lines" class="lines"></ul>
         <dl class="sums">
-          <div><dt>المجموع</dt><dd id="sum-sub"></dd></div>
-          <div><dt>التوصيل</dt><dd id="sum-del"></dd></div>
-          <div class="grand"><dt>الإجمالي</dt><dd id="sum-total"></dd></div>
+          <div><dt data-en="Subtotal">المجموع</dt><dd id="sum-sub"></dd></div>
+          <div><dt data-en="Delivery">التوصيل</dt><dd id="sum-del"></dd></div>
+          <div class="grand"><dt data-en="Total">الإجمالي</dt><dd id="sum-total"></dd></div>
         </dl>
       </div>
       <p id="min-warn" class="warn" hidden></p>
 
       <form id="order" class="order" novalidate>
-        <label for="f-name">الاسم</label>
+        <label for="f-name" data-en="Name">الاسم</label>
         <input id="f-name" name="name" required autocomplete="name">
-        <label for="f-area">المنطقة</label>
-        <input id="f-area" name="area" required placeholder="مثال: السالمية">
-        <label for="f-addr">القطعة، الشارع، المنزل</label>
+        <label for="f-area" data-en="Area">المنطقة</label>
+        <input id="f-area" name="area" required placeholder="مثال: السالمية" data-en-placeholder="Such as Salmiya">
+        <label for="f-addr" data-en="Block, street, house">القطعة، الشارع، المنزل</label>
         <input id="f-addr" name="address" autocomplete="street-address">
-        <label for="f-pay">طريقة الدفع</label>
+        <label for="f-pay" data-en="Payment">طريقة الدفع</label>
         <select id="f-pay" name="pay">
-          <option>كاش عند الاستلام</option>
-          <option>كي-نت عند الاستلام</option>
+          <option data-en="Cash on delivery">كاش عند الاستلام</option>
+          <option data-en="K-Net on delivery">كي-نت عند الاستلام</option>
         </select>
-        <label for="f-notes">ملاحظات</label>
-        <textarea id="f-notes" name="notes" rows="2" placeholder="مثال: بدون بصل"></textarea>
-        <button id="send" class="btn dark wide" type="submit">مراجعة الطلب</button>
+        <label for="f-notes" data-en="Notes">ملاحظات</label>
+        <textarea id="f-notes" name="notes" rows="2" placeholder="مثال: بدون بصل" data-en-placeholder="Such as no onions"></textarea>
+        <button id="send" class="btn dark wide" type="submit" data-en="Review the order">مراجعة الطلب</button>
       </form>
     </div>
 
     <div id="step-preview" hidden>
-      <p class="hint">هكذا تصل رسالتك للمطعم:</p>
+      <p class="hint" data-en="This is the message the restaurant gets:">هكذا تصل رسالتك للمطعم:</p>
       <div class="chat">
-        <div class="bubble"><pre id="preview"></pre><span class="meta">الآن <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 3M7 9.5L8 10.5 15 3" stroke="#53bdeb" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></div>
+        <div class="bubble"><pre id="preview"></pre><span class="meta"><span data-en="Now">الآن</span> <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 3M7 9.5L8 10.5 15 3" stroke="#53bdeb" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></div>
       </div>
-      <a id="wa" class="btn wa wide" target="_blank" rel="noopener">إرسال عبر واتساب</a>
-      <button id="back" class="btn line-dark wide" type="button">تعديل الطلب</button>
+      <a id="wa" class="btn wa wide" target="_blank" rel="noopener" data-en="Send on WhatsApp">إرسال عبر واتساب</a>
+      <button id="back" class="btn line-dark wide" type="button" data-en="Change the order">تعديل الطلب</button>
     </div>
   </aside>
 
+  <script>
+    // The page is written in Arabic. In English, each text and attribute gives way to the data-en beside it.
+    if (document.documentElement.lang === "en") {
+      document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
+      ["placeholder", "aria-label", "title", "href", "lang"].forEach((name) => {
+        document.querySelectorAll(`[data-en-${name}]`).forEach((el) => el.setAttribute(name, el.getAttribute(`data-en-${name}`)));
+      });
+    }
+  </script>
   <script src="menu.js"></script>
   <script src="app.js"></script>
   <script src="assistant.js"></script>

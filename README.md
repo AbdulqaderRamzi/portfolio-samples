@@ -10,6 +10,7 @@ Three working samples by Abdulqader Alkarsh, published with GitHub Pages.
 
 The restaurant sample runs as plain HTML, CSS and JavaScript with no build step and no running cost.
 Its menu, prices and settings live in `restaurant/menu.js`.
+It opens in English or Arabic by the browser's language, and `?lang=en` or `?lang=ar` picks one.
 
 ### The menu assistant
 

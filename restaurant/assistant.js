@@ -3,15 +3,14 @@
 // from the page, never from the model. The assistant fills the order, and only the visitor can send it.
 // A function, not a bare block: Safari 16 loses the variables of a block in the functions declared there.
 (() => {
-  const R = window.RESTAURANT;
-  const { byId, money, control, onPick, setQty, totals, open } = window.ORDER;
+  const { R, say, byId, money, control, onPick, setQty, totals, open } = window.ORDER;
   const SCRIPT = "vendor/aiconnect/aiconnect-elements.js";
   const ask = document.querySelector("#ask");
   let loading = null;
 
   const system = `You are the menu assistant of the restaurant ${R.name}. You are an AI, and you say so if asked.
 
-Answer in the visitor's language, and in simple Arabic when unsure. Write one to three short sentences, with no tables and no headings.
+Answer in the visitor's language, and in simple ${say("Arabic", "English")} when unsure. Write one to three short sentences, with no tables and no headings.
 
 Rules:
 - Offer only the dishes of the menu below. Never invent a dish, a price, an ingredient or a discount.
@@ -95,6 +94,8 @@ Menu: ${JSON.stringify(R.categories.map((c) => ({
   };
 
   // ---------- cards ----------
+  const WITH_DELIVERY = say("الإجمالي مع التوصيل", "Total with delivery");
+
   function element(tag, className, ...children) {
     const el = document.createElement(tag);
     el.className = className;
@@ -119,21 +120,21 @@ Menu: ${JSON.stringify(R.categories.map((c) => ({
   function mealCard({ meal, total_with_delivery }) {
     const rows = meal.map(({ id, quantity }) => element("li", "",
       element("strong", "", `${quantity} × ${byId[id].name}`), element("span", "price", money(byId[id].price * quantity))));
-    const addAll = button("btn dark wide", "أضف الوجبة للطلب", () => {
+    const addAll = button("btn dark wide", say("أضف الوجبة للطلب", "Add the meal to the order"), () => {
       const inOrder = Object.fromEntries(totals().lines.map(({ item, qty }) => [item.id, qty]));
       meal.forEach(({ id, quantity }) => setQty(id, (inOrder[id] ?? 0) + quantity));
       showOrder();
     });
     return element("div", "answer-card", element("ul", "", ...rows),
-      element("p", "answer-total", "الإجمالي مع التوصيل", element("b", "", total_with_delivery)), addAll);
+      element("p", "answer-total", WITH_DELIVERY, element("b", "", total_with_delivery)), addAll);
   }
 
   function orderCard({ dishes, total }) {
     if (!dishes.length) return null;
     const rows = dishes.map(({ name, quantity }) => element("li", "", element("strong", "", `${quantity} × ${name}`)));
     return element("div", "answer-card", element("ul", "", ...rows),
-      element("p", "answer-total", "الإجمالي مع التوصيل", element("b", "", total)),
-      button("btn dark wide", "راجع الطلب", showOrder));
+      element("p", "answer-total", WITH_DELIVERY, element("b", "", total)),
+      button("btn dark wide", say("راجع الطلب", "Review the order"), showOrder));
   }
 
   const CARDS = {
@@ -156,11 +157,13 @@ Menu: ${JSON.stringify(R.categories.map((c) => ({
   // ---------- chat ----------
   const chat = document.createElement("aiconnect-chat");
   Object.entries({
-    variant: "popup", "hide-launcher": "", locale: "ar", credit: "", "site-key": R.assistantKey, "sign-in-callback": "signin.html", system,
-    heading: `مساعد ${R.name}`,
-    intro: "اسألني عن المنيو، أو أعطني عددكم وميزانيتكم.",
-    placeholder: "اسأل عن طبق أو ميزانية",
-    suggestions: JSON.stringify(["شنو عندكم بدون لحم؟", "رتّب لي عشاء لأربعة بعشرة دنانير", "شنو أكثر شي ينطلب؟"]),
+    variant: "popup", "hide-launcher": "", locale: say("ar", "en"), credit: "", "site-key": R.assistantKey, "sign-in-callback": "signin.html", system,
+    heading: say(`مساعد ${R.name}`, `${R.name} assistant`),
+    intro: say("اسألني عن المنيو، أو أعطني عددكم وميزانيتكم.", "Ask me about the menu, or tell me how many you are and your budget."),
+    placeholder: say("اسأل عن طبق أو ميزانية", "Ask about a dish or a budget"),
+    suggestions: JSON.stringify(say(
+      ["شنو عندكم بدون لحم؟", "رتّب لي عشاء لأربعة بعشرة دنانير", "شنو أكثر شي ينطلب؟"],
+      ["What do you have without meat?", "Dinner for four under ten dinars", "What do people order most?"])),
     // The visitor sees the cards, not the tool calls behind them.
     guards: JSON.stringify({
       maxInputLength: 500, scope: `the menu, prices, orders and opening hours of ${R.name}`, visibleTools: [],
@@ -172,7 +175,7 @@ Menu: ${JSON.stringify(R.categories.map((c) => ({
   };
   chat.renderToolResults = cards;
   chat.addEventListener("click", onPick);
-  const note = element("p", "chat-note", "مساعد ذكاء اصطناعي، لا تكتب له رقمك أو عنوانك.");
+  const note = element("p", "chat-note", say("مساعد ذكاء اصطناعي، لا تكتب له رقمك أو عنوانك.", "An AI assistant. Don't give it your phone number or address."));
   note.slot = "footer";
   chat.append(note);
 
@@ -195,10 +198,10 @@ Menu: ${JSON.stringify(R.categories.map((c) => ({
     ask.setAttribute("aria-busy", "true");
     try {
       await load();
-      label.textContent = "اسأل";
+      label.textContent = say("اسأل", "Ask");
       chat.setAttribute("open", "");
     } catch {
-      label.textContent = "أعد المحاولة";
+      label.textContent = say("أعد المحاولة", "Try again");
     } finally {
       ask.removeAttribute("aria-busy");
     }
