@@ -77,11 +77,11 @@
   }
 
   function refreshControl(id) {
-    const box = $(`[data-ctl="${id}"]`);
-    if (!box) return;
-    const span = $(".stepper span", box);
-    if (span && cart[id]) span.textContent = cart[id];
-    else box.innerHTML = control(id);
+    $$(`[data-ctl="${id}"]`).forEach((box) => {
+      const span = $(".stepper span", box);
+      if (span && cart[id]) span.textContent = cart[id];
+      else box.innerHTML = control(id);
+    });
   }
 
   function setQty(id, qty, from) {
@@ -258,6 +258,9 @@
     $("#wa").href = `https://wa.me/${R.whatsapp}?text=${encodeURIComponent(text)}`;
     step("preview");
   }
+
+  // ---------- for assistant.js ----------
+  window.ORDER = { byId, money, control, onPick, setQty, totals, open };
 
   // ---------- start ----------
   fillTexts();
