@@ -203,6 +203,7 @@ img, svg { max-width: 100%; }
   max-width: 1340px;
   margin-inline: auto;
 }
+.search input, .search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
 .cat, .visit { scroll-margin-top: 120px; }
 .cat { padding-top: 28px; }
 .cat h2 {
@@ -468,6 +469,7 @@ img, svg { max-width: 100%; }
 .ask svg { width: 20px; height: 20px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ask:hover svg { transform: rotate(180deg); }
 .ask[aria-busy] svg { animation: turn 1s linear infinite; }
+aiconnect-chat:not(:defined) { display: none; }
 aiconnect-chat {
   --aic-font: "Readex Pro", Tahoma, sans-serif;
   --aic-ink: var(--ink);

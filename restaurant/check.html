@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Check</title>
+<script>
+  // Opens the restaurant page and lists every error the browser reports. Written in old JavaScript on purpose.
+  function check() {
+    var log = [];
+    function file(url) { return String(url || "").split("/").pop().split("?")[0]; }
+    addEventListener("error", function (e) {
+      if (!e.message) return log.push("NOT LOADED " + file(e.target.src || e.target.href));
+      var stack = e.error && e.error.stack ? e.error.stack.split("\n").slice(0, 3).join(" < ").replace(/https?:[^ ]*\//g, "") : "";
+      log.push("ERROR " + e.message + " at " + file(e.filename) + ":" + e.lineno + ":" + e.colno + " " + stack);
+    }, true);
+    addEventListener("unhandledrejection", function (e) { log.push("REJECTED " + e.reason); });
+    function has(name, test) { var ok; try { ok = !!test(); } catch (e) { ok = false; } return name + (ok ? " yes" : " NO"); }
+    addEventListener("load", function () {
+      setTimeout(function () {
+        var texts = document.querySelectorAll("[data-r]");
+        log.push("texts " + texts.length + ", filled " + [].filter.call(texts, function (t) { return t.textContent; }).length +
+          ", dishes " + document.querySelectorAll(".item").length + ", order " + typeof window.ORDER);
+        log.push([
+          has("lookbehind", function () { return new RegExp("(?<!a)b"); }), has("hasOwn", function () { return Object.hasOwn; }),
+          has("at", function () { return [].at; }), has("findLast", function () { return [].findLast; }),
+          has("toSorted", function () { return [].toSorted; }), has("popover", function () { return "popover" in HTMLElement.prototype; }),
+          has("observer", function () { return window.ResizeObserver && window.IntersectionObserver; }),
+          has("storage", function () { localStorage.setItem("t", "1"); localStorage.removeItem("t"); return true; })
+        ].join(", "));
+        var script = document.createElement("script");
+        script.src = "vendor/aiconnect/aiconnect-elements.js";
+        script.onload = script.onerror = function () { setTimeout(show, 500); };
+        document.head.appendChild(script);
+      }, 1000);
+    });
+    function show() {
+      log.push("chat " + (customElements.get("aiconnect-chat") ? "ready" : "NOT READY"));
+      log.unshift(navigator.userAgent);
+      var box = document.createElement("pre");
+      box.dir = "ltr";
+      box.style.cssText = "position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:60px 14px;background:#fff;color:#000;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:auto";
+      box.textContent = log.join("\n\n");
+      document.body.appendChild(box);
+    }
+  }
+  fetch("./").then(function (r) { return r.text(); }).then(function (html) {
+    document.open();
+    document.write(html.replace("<head>", "<head><script>(" + check + ")()<\/script>"));
+    document.close();
+  });
+</script>
