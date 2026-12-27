@@ -1,4 +1,5 @@
-{
+// A function, not a bare block: Safari 16 loses the variables of a block in the functions declared there.
+(() => {
   const R = window.RESTAURANT;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -276,4 +277,4 @@
   $("#back").addEventListener("click", () => step("cart"));
   $("#order").addEventListener("submit", submit);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) close(); });
-}
+})();

@@ -1,7 +1,8 @@
 // The menu assistant. It runs in the page with TensorPass's AI Connect, so the restaurant needs no server and no AI key.
 // The model reads the menu of menu.js and works through the four tools below. Names, prices and totals on the cards come
 // from the page, never from the model. The assistant fills the order, and only the visitor can send it.
-{
+// A function, not a bare block: Safari 16 loses the variables of a block in the functions declared there.
+(() => {
   const R = window.RESTAURANT;
   const { byId, money, control, onPick, setQty, totals, open } = window.ORDER;
   const SCRIPT = "vendor/aiconnect/aiconnect-elements.js";
@@ -210,4 +211,4 @@ Menu: ${JSON.stringify(R.categories.map((c) => ({
     // Where the browser blocks the sign-in window, this page itself goes to the sign-in and comes back with its answer.
     if (new URLSearchParams(location.search).has("state")) start();
   }
-}
+})();
