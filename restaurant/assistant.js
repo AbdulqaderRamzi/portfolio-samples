@@ -33,7 +33,7 @@ Menu: ${JSON.stringify(R.categories.map((c) => ({
   })))}`;
 
   // The dishes come as one line of text. TensorPass's service can leave a stray tag in front of what the model wrote,
-  // such as <value=d5b6c149>, which breaks a list, and read() drops it.
+  // such as <value#d5b6c149>, which breaks a list, and read() drops it.
   const tool = (name, description, format) => ({
     name, description,
     inputSchema: {
