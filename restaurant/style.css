@@ -479,78 +479,7 @@ html[dir="ltr"] { --drawer: 40px; }
 .meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 12px; color: #667781; }
 .meta svg { width: 18px; height: 12px; }
 
-/* menu assistant */
-.ask {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 48px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font: 600 16px/1 "Readex Pro", Tahoma, sans-serif;
-  cursor: pointer;
-}
-.ask svg { width: 20px; height: 20px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.ask:hover svg { transform: rotate(180deg); }
-.ask[aria-busy] svg { animation: turn 1s linear infinite; }
-aiconnect-chat:not(:defined) { display: none; }
-aiconnect-chat {
-  --aic-font: "Readex Pro", Tahoma, sans-serif;
-  --aic-ink: var(--ink);
-  --aic-muted: var(--muted);
-  --aic-surface: #fff;
-  --aic-ground: var(--paper);
-  --aic-border: var(--line);
-  --aic-accent: var(--ink);
-  --aic-accent-ink: #fff;
-  --aic-cyan: var(--saffron);
-  --aic-cyan-soft: #f3c768;
-  --aic-cyan-faint: #fbecc9;
-  --aic-halo: #fdf5e2;
-  --aic-chip: #fff;
-  --aic-chip-ink: var(--ink);
-  --aic-stripe: var(--ink);
-  --aic-danger: var(--red);
-  --aic-focus: #a86f00;
-  --aic-field-edge: #8d7f76;
-  --aic-backdrop: rgba(29, 21, 18, 0.5);
-  --aic-shadow: 0 24px 64px rgba(29, 21, 18, 0.28);
-  --aic-radius: 20px;
-  --aic-popup-width: 420px;
-}
-.chat-note { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
-.answer-cards { display: grid; gap: 10px; margin-top: 10px; }
-.answer-card {
-  padding: 4px 14px 14px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--paper);
-  font: 400 15px/1.5 "Readex Pro", Tahoma, sans-serif;
-  color: var(--ink);
-}
-.answer-card ul { list-style: none; margin: 0; padding: 0; }
-.answer-card li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 0; }
-.answer-card li + li { border-top: 1px dashed #d8cbbd; }
-.answer-card strong { flex: 1; font-weight: 600; }
-.answer-card .price { font-size: 14px; }
-.answer-card .add { width: 40px; height: 40px; }
-.answer-card .stepper { height: 40px; }
-.answer-card .stepper button { width: 34px; height: 36px; }
-.answer-total {
-  display: flex;
-  justify-content: space-between;
-  margin: 0;
-  padding-top: 10px;
-  border-top: 2px solid var(--ink);
-}
-.answer-total b { font-weight: 600; font-variant-numeric: tabular-nums; }
-
 /* motion */
-@keyframes turn { to { transform: rotate(360deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes settle { from { opacity: 0; transform: translateY(24px) rotate(-3deg); } }
 @keyframes steam {

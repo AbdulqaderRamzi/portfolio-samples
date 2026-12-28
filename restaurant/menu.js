@@ -7,8 +7,6 @@ window.RESTAURANT = {
   // رقم الواتساب بالصيغة الدولية بدون + أو أصفار في البداية، مثل 965XXXXXXXX
   // يبقى فارغًا في النسخة التجريبية حتى لا تصل الطلبات لأي رقم حقيقي.
   whatsapp: "",
-  // مفتاح المساعد الذكي من TensorPass. إذا بقي فارغًا يختفي زر "اسأل" ويعمل الموقع كما هو.
-  assistantKey: "tpk_RJfmFBfOECqhLr4XgWN0bCXn",
   currency: "د.ك",
   openHour: 11,
   closeHour: 24,

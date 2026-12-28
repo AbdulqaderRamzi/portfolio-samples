@@ -265,9 +265,6 @@
     step("preview");
   }
 
-  // ---------- for assistant.js ----------
-  window.ORDER = { R, say, byId, money, control, onPick, setQty, totals, open };
-
   // ---------- start ----------
   fillTexts();
   renderMenu();
